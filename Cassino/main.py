@@ -3,22 +3,13 @@ import string
 import os
 import Inventário
 from Slots import roleta
-import sqlite3
-
-conexao = sqlite3.connect("Cassino/jogo.db")
-cursor = conexao.cursor()
-
-cursor.execute("""
-    CREATE TABLE IF NOT EXISTS jogadores (
-    id INTEGER PRIMARY KEY,
-    moedas INTEGER
-)""")
-
-conexao.commit()
-conexao.close()
+from Slots import aposta
 
 while True:
     roleta()
+    if aposta > Inventário.moedas:
+        print("Você não tem moedas suficientes para essa aposta.")
+        break
     continuar = input("\nDeseja jogar novamente? (s/n): ").lower()
     if continuar != "s":
         break
