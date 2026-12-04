@@ -2,6 +2,8 @@ import random
 import string
 import os
 import Inventário
+import sqlite3
+import main
 
 num1 = 0
 num2 = 0
@@ -11,6 +13,13 @@ ganho = 0
 
 def cls():
     os.system('cls' if os.name == 'nt' else 'clear')
+
+def salvar_moedas():
+    main.cursor.execute(
+        "UPDATE jogadores SET moedas = ? WHERE id = 1",
+        (Inventário.moedas,)
+    )
+    main.conexao.commit()
 
 def roleta():
     global num1, num2, num3, multiplicador, ganho
@@ -40,4 +49,5 @@ def roleta():
         Inventário.moedas += aposta * multiplicador
         print(f"Você ganhou {aposta * multiplicador} moedas!")
 
+    salvar_moedas()
     print(f"Você agora tem {Inventário.moedas} moedas.")
